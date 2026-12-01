@@ -4,7 +4,7 @@ subtitle: Einführung in multivariat-deskriptive Methoden; Ordinationen
 ---
 
 
-Statistik 7 führt in multivariat-deskriptive Methoden ein, die dazu dienen Datensätze mit mehreren abhängigen und mehrenen unabhängigen Variablen zu analysieren. Dabei betonen Ordinationen kontinuierliche Gradienten und fokussieren auf zusammengehörende Variablen, während Cluster-Analysen Diskontinuitäten betonen und auf zusammengehörende Beobachtungen fokussieren. Ordinationen dienen dazu, die Strukturen in multivariaten Datensätzen via Dimensionsreduktion zu visualisieren. Das Prinzip und die praktische Implementierung wird detailliert am Beispiel der Hauptkomponentenanalyse (PCA) erklärt. Neben der Beschreibung der Datenstruktur in komplexen Datensätzen kann eine PCA auch dazu dienen, aus diesen unabhängie Variablen zu generieren, die anschliessend in einer multiplen Regression als Prädiktoren genutzt werden können.
+Statistik 7 führt in multivariat-deskriptive Methoden ein, die dazu dienen Datensätze mit mehreren abhängigen und mehrenen unabhängigen Variablen zu analysieren. Dabei betonen Ordinationen kontinuierliche Gradienten und fokussieren auf zusammengehörende Variablen, während Cluster-Analysen Diskontinuitäten betonen und auf zusammengehörende Beobachtungen fokussieren. Ordinationen dienen dazu, die Strukturen in multivariaten Datensätzen via Dimensionsreduktion zu visualisieren. Das Prinzip und die praktische Implementierung wird detailliert am Beispiel der Hauptkomponentenanalyse (PCA) erklärt. Neben der Beschreibung komplexer Datensätze kann eine PCA auch dazu dienen, mehrere ursprüngliche Variablen zu wenigen unkorrelierten Hauptkomponenten zusammenzufassen. Diese können anschliessend als Prädiktoren in einer multiplen Regression verwendet werden.
 
 ::: {.callout-note}
 ## Lernziele
@@ -24,19 +24,33 @@ Ihr…
 
 Was ist mit **"multivariat"** gemeint? Zunächst einmal sagt das nur, dass pro Beobachtung (*observation*) **mehr als zwei** Variablen erhoben werden, deren Beziehungen zueinander analysiert werden. Im Wortsinne waren also auch schon die zweifaktorielle ANOVA und die multiple Regression "multivariate" Methoden.
 
-Die folgende Tabelle fasst die schon besprochenen und noch kommenden statistischen Verfahren bezüglich der Anzahl von Prädiktor- und Antwortvariablen zusammen:
+@tbl-praed_mult fasst die schon besprochenen und noch kommenden statistischen Verfahren bezüglich der Anzahl von Prädiktor- und Antwortvariablen zusammen:
 
-+------------------------+------------------------+----------------------------------------------------+
-| Prädiktor(en)          | Antwortvariable(n)     | Verfahren                                          |
-+:======================:+:======================:+====================================================+
-| 2 ohne Zuordnung                                | Korrelation, Assoziationstest                      |
-+------------------------+------------------------+----------------------------------------------------+
-| 1                      | 1                      | einfache lineare Regression, einfaktorielle ANOVA  |
-+------------------------+------------------------+----------------------------------------------------+
-| ≥ 2                    | 1                      | multiple Regression, mehrfaktorielle ANOVA, ANCOVA |
-+------------------------+------------------------+----------------------------------------------------+
-| viele (mit oder ohne Zuordnung)                 | Ordinationen, *Cluster analyses*                   |
-+------------------------+------------------------+----------------------------------------------------+
+::: {#tbl-praed_mult .list-table header-rows=1 widths="25,25,50"}
+
+Zusammenhang zwischen Prädiktoren, Antwortvariablen und statistischen Verfahren.
+
+- - **Prädiktor(en)**
+  - **Antwortvariable(n)**
+  - **Verfahren**
+
+- - []{colspan=2} 2 ohne Zuordnung
+  - Korrelation, Assoziationstest\
+
+- - 1
+  - 1
+  - einfache lineare Regression, einfaktorielle ANOVA\
+  
+
+- - $\geq$ 2
+  - 1
+  - multiple Regression, mehrfaktorielle ANOVA, ANCOVA\
+  
+
+- - []{colspan=2} viele (mit oder ohne Zuordnung)
+  - Ordinationen, *Cluster analyses*
+
+:::
 
 In der Literatur wird der Begriff **"multivariat"** jedoch oft nur für die letzte Gruppe von Verfahren, also **Ordinationen und Cluster-Analysen**, gebraucht. Diese bilden den Gegenstand von Statistik 7– 8.
 
@@ -51,7 +65,7 @@ In der Literatur wird der Begriff **"multivariat"** jedoch oft nur für die letz
 Multivariate Datensätze sind in unserer "datenreichen" Welt allgegenwärtig z. B.:
 
 - **Bodenproben**, an denen viele unterschiedliche physikalische und chemische Variablen, ggf. auch noch in verschiedenen Horizonten gemessen wurden.
-- **Klimadaten** von Messstationen: zahlreiche Variablen wie Mittel/Minima/ Maxima von Temperatur/Niederschlag/Sonnenschein/Bewölkung/Windstärke usw. und das für jeden Monat.
+- **Klimadaten** von Messstationen: zahlreiche Variablen wie Mittel/Minima/Maxima von Temperatur/Niederschlag/Sonnenschein/Bewölkung/Windstärke usw. und das für jeden Monat.
 - Zusammensetzungen von lokalen **Pflanzengesellschaften oder Tiergemeinschaften**: hier sind die Deckungen bzw. Individuenzahlen der einzelnen Arten die Variablen
 - Ergebnisse von **Befragungen von Konsumenten**: viele Variablen zu Präferenzen, Einstellungen usw.
 
@@ -90,7 +104,7 @@ Ordinationen versuchen, im *n*-dimensionalen Raum der (Antwort-) Variablen **die
 
 - **Zentrieren** der Punktwolke, so dass der Schwerpunkt im Ursprung des Koordinatensystems liegt.
 - **Rotieren** der Punktwolke, bis die erste Achse die maximal mögliche Varianz abbildet.
-- Nach Fixierung der ersten Achse Fortsetzen des Rotierens, bis die zweite Achse wiederum das maximal Mögliche der verbleibenden Varianz abbildet, usw. bis zur *n*-ten Achse.
+- Nach Fixierung der ersten Achse folgt das Fortsetzen des Rotierens, bis die zweite Achse wiederum das maximal Mögliche der verbleibenden Varianz abbildet, usw. bis zur *n*-ten Achse.
 - **Visualisierung** der Ergebnisse bei Beschränkung auf die relevanten ersten Achsen.
 
 Um diese Idee zu visualisieren, nehmen wir ein System von nur zwei Variablen, da wir diese noch auf einer Ebene (d.  h. im gedruckten Skript) visualisieren können. Stellen wir uns sechs Beobachtungspunkte entlang eines Umweltgradienten (z.  B. Meereshöhe) vor. An jedem dieser Beobachtungspunkte wird die Häufigkeit von zwei Arten (Art 1: gefüllte Kreise, Art 2: offene Kreise) ermittelt, etwa folgendermassen:
@@ -243,7 +257,7 @@ biplot(pca_1)
 
 Biplot meint, dass man sowohl die Loadings der Variablen (<span style="color: red;">Pfeile</span>) als auch die Positionen der Einzelbeobachtungen parallel darstellt. Das wird schnell etwas unübersichtlich und man kann mit verschiedenen Packages und diversen Einstellungen Ordinationsdiagramme übersichtlicher und schöner machen. In unserem Fall könnte das wie folgt aussehen (mit dem Package `factoextra`; R Code dazu in der Demo).
 
-![Biplot der PCA (Package `factoextra`) für die Umweltvariablen des Flusses Doubs: Dim1 erklärt 54.1 %, Dim2 19.8 % der Gesamtvarianz.](images/pca_biplot_doubs_factoextra.jpeg){#fig-pca-biplot-factoextra}
+![Biplot der PCA (Package `factoextra`) für die Umweltvariablen des Flusses Doubs: Dim1 erklärt 54.1 %, Dim2 19.8 % der Gesamtvarianz. *ele* = elevation, *slo* = slope, *amm* = ammonium concentration, *bod* = biological oxygen demand, *pho* = phosphate concentration, *nit* = nitrate concentration, *oxy* = dissolved oxygen, *dis* = discharge, *har* = water hardness (calcium concentration); *pH* = water pH.](images/pca_biplot_doubs_factoextra.jpeg){#fig-pca-biplot-factoextra}
 
 Falls auch die dritte Achse noch bedeutsam wäre, könnte man zusätzlich einen Biplot der ersten und dritten Achse erstellen. Wenn es zu viele Variablen oder zu viele Beobachtungen gibt, kann man statt eines Biplots auch die Loadings und Scores in zwei separaten Abbildungen darstellen (Code dazu in der Demo).
 
@@ -259,7 +273,7 @@ Zunächst sollen aber einige gängige und korrekte Anwendungen auf sehr grossen 
 
 **(b) Visualisierung 2**: Hier wurden 6 funktionelle Merkmale (traits) von Pflanzenarten weltweit einer PCA unterworfen. Diese erweisen sich so weit korreliert, dass die ersten beiden Achen (Hauptkomponenten) PC1 und PC2 zusammen 74% der Varianz enthalten. Der eine wesentliche Gradient ist der von winizigen, kleinsamigen Arten zu grossen Arten mit schweren Samen (in der Abbildung mit 1 resp. SM bezeichnet). Dazu weitgehend orthogonal ist der Gradient von Pflanzen mit stickstoffreichen Blättern (links oben) zu Pflanzen mit stickstoffarmen Blättern (rechts unten).
 
-![PCA von sechs funktionellen Pflanzenmerkmalen weltweit: globales Spektrum der Pflanzenform und -funktion (aus Díaz et al. 2016).](images/pca_anwendung_pflanzentraits.jpeg){#fig-pca-pflanzentraits}
+![PCA von sechs funktionellen Pflanzenmerkmalen weltweit: globales Spektrum der Pflanzenform und -funktion (aus Díaz et al. 2016). *LA* = leaf area, *N~mass~* = Leaf nitrogen per mass, *LMA* = Leaf mass per area, *H* = Plant height, *SM* = Diaspore mass, *SSD* = Stem specific density.](images/pca_anwendung_pflanzentraits.jpeg){#fig-pca-pflanzentraits}
 
 **(c) Principal Components (PCs) in multiplen Regressionen**: Hier rechnet man zunächst eine PCA mit vielen Umweltvariablen ohne Rücksicht auf ihre wechselseitigen Korrelationen. Dann nimmt man die (ersten) PC-Achsen mit der meisten Information als sogenannte "synthetische" Prädiktoren.
 

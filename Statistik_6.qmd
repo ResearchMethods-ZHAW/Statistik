@@ -27,12 +27,12 @@ Wir sehen, dass alle denkbaren Faktorenkombinationen (hier vier) auftreten (opti
 
 Im Gegensatz dazu stehen mehrfaktorielle ANOVAs, bei denen **nicht alle Faktorenkombinationen existieren oder es Abhängigkeiten zwischen den Treatments** gibt. Hier gibt es zwei Typen:
 
-(@) ***Split plot*-Design**: Dies bezeichnet Situationen, bei denen die Kombinationen der beiden Faktoren nicht unabhängig voneinander räumlich verteilt sind, etwa weil dies mit zu grossem Aufwand verbunden wäre. Stellen wir etwa das Beispiel mit dem Gewächshaus-Freiland-Versuch von oben vor: Schon für die geringe Replizierung von nur drei Wiederholungen pro Faktorenkombination müsste man sechs Gewächshäuser haben, jedes entweder mit Sorte A oder mit Sorte B, die man zudem räumlich zufällig platzieren kann. Logischerweise geht das oftmals nicht. Stattdessen könnte man drei Gewächshäuser haben, in denen man jeweils beide Sorten pflanzt. Dann wäre das Gewächshaus bzw. das entsprechende Freilandbeet der "*plot*", der dann zwischen den beiden Sorten aufgeteilt (*split*) wird. Damit ist aber die Unabhängigkeitsannahme linearer Modelle verletzt, da sich ja die Gewächshäuser unterscheiden könnten, etwa in ihrer Thermoregulation, ihrer Lichtdurchlässigkeit oder ihrer Beschattung durch umstehende Bäume oder Gebäude. Deshalb hat potenziell die Frage, in welche Gewächshaus die Pflanzen standen, auch einen Einfluss auf das Ergebnis, muss mithin im statistischen Modell berücksichtigt werden.
+1. ***Split plot*-Design**: Dies bezeichnet Situationen, bei denen die Kombinationen der beiden Faktoren nicht unabhängig voneinander räumlich verteilt sind, etwa weil dies mit zu grossem Aufwand verbunden wäre. Stellen wir etwa das Beispiel mit dem Gewächshaus-Freiland-Versuch von oben vor: Schon für die geringe Replizierung von nur drei Wiederholungen pro Faktorenkombination müsste man sechs Gewächshäuser haben, jedes entweder mit Sorte A oder mit Sorte B, die man zudem räumlich zufällig platzieren kann. Logischerweise geht das oftmals nicht. Stattdessen könnte man drei Gewächshäuser haben, in denen man jeweils beide Sorten pflanzt. Dann wäre das Gewächshaus bzw. das entsprechende Freilandbeet der "*plot*", der dann zwischen den beiden Sorten aufgeteilt (*split*) wird. Damit ist aber die Unabhängigkeitsannahme linearer Modelle verletzt, da sich ja die Gewächshäuser unterscheiden könnten, etwa in ihrer Thermoregulation, ihrer Lichtdurchlässigkeit oder ihrer Beschattung durch umstehende Bäume oder Gebäude. Deshalb hat potenziell die Frage, in welche Gewächshaus die Pflanzen standen, auch einen Einfluss auf das Ergebnis, muss mithin im statistischen Modell berücksichtigt werden.
 
 <!-- TODO: crop — oberer Bildrand (Legende) leicht abgeschnitten -->
 ![Versuchsdesign für ein Split-plot-Design, bei dem ein Faktor im anderen geschachtelt und damit nicht unabhängig vom Block ist (aus Logan 2010).](images/lmm_splitplot_design.jpeg){#fig-lmm-splitplot-design}
 
-(@) ***Repeated measures*-Design**: Hier geht es nicht um eine räumliche Bindung (enges Nebeneinander), sondern um eine zeitliche Bindung (zeitliches Nacheinander). Das heisst, an bestimmten Untersuchungsobjekten (Personen, Pflanzenindividuen, Untersuchungsflächen) wird zu verschiedenen Zeitpunkten eine Untersuchung vorgenommen, wie @fig-lmm-repeated-design es veranschaulicht:
+2. ***Repeated measures*-Design**: Hier geht es nicht um eine räumliche Bindung (enges Nebeneinander), sondern um eine zeitliche Bindung (zeitliches Nacheinander). Das heisst, an bestimmten Untersuchungsobjekten (Personen, Pflanzenindividuen, Untersuchungsflächen) wird zu verschiedenen Zeitpunkten eine Untersuchung vorgenommen, wie @fig-lmm-repeated-design es veranschaulicht:
 
 <!-- TODO: crop — oberer Bildrand (Titel/Legende) leicht abgeschnitten -->
 ![Repeated-measures-Design mit sechs Untersuchungssubjekten (A–F), die jeweils zu drei Zeitpunkten gemessen werden (aus Logan 2010).](images/lmm_repeated_measures_design.jpeg){#fig-lmm-repeated-design}
@@ -72,7 +72,7 @@ Wir haben hier drei wesentliche Abweichungen von einer normalen Typ-I-ANOVA:
   - Jedes Pflanzenindividuum bekommt nur ein "Treatment", d. h. es gibt nicht alle möglichen Kombination aus `Treatment` × `PlantID`.
 - Die vier gemessenen Wuchshöhen sind nicht unabhängig voneinander (eine der Grundvoraussetzungen von Typ-I-ANOVAs und anderen linearen Modellen): So könnten bestimmte Pflanzenindividuen z.B. durchgängig schneller oder langsamer wachsen als andere.
 
-Es liegen also erhebliche Verletzungen der Voraussetzung eines linearen Modells vor. Wir brauchen stattdessen ein **gemischtes Modell**. Einfache Fälle für balancierte Designs lassen sich noch gut mit dem aov-Befehl in Base R umsetzen.
+Es liegen also erhebliche Verletzungen der Voraussetzung eines linearen Modells vor. Wir brauchen stattdessen ein **gemischtes Modell**. Einfache Fälle für balancierte Designs lassen sich noch gut mit dem `aov`-Befehl in Base R umsetzen.
 
 ### Umsetzung in R und Interpretation der Ergebnisse
 
@@ -209,10 +209,10 @@ Versuchsdesgin (aus Riesch et al. 2020).
 :::
 
 
-Dieses Samplingdesign kann man folgendermassen in einem LMM implementieren (hier wurde für SR = *species richness* eine Normalverteilung angenommen – und im Residualplot geprüft – obwohl es sich dabei um Ganzzahlen handelt und man auch für eine Poisson-Verteilung hätte plädieren können, siehe Abschnitt zu GLMMs weiter unten). Das globale Modell mit allen möglichen Interaktionen sieht folgendermassen aus (year wurde dabei als Faktor, nicht als Zahl behandelt, da nur zwei Jahre verglichen werden):
+Dieses Samplingdesign kann man folgendermassen in einem LMM implementieren (hier wurde für SR = *species richness* eine Normalverteilung angenommen – und im Residualplot geprüft – obwohl es sich dabei um Ganzzahlen handelt und man auch für eine Poisson-Verteilung hätte plädieren können, siehe Abschnitt zu GLMMs weiter unten). Das globale Modell mit allen möglichen Interaktionen sieht folgendermassen aus (`year` wurde dabei als Faktor, nicht als Zahl behandelt, da nur zwei Jahre verglichen werden):
 
 ```{.r}
-# REML = TRUE : (Restricted maximum likelihood) v.s 
+# REML = TRUE : Restricted maximum likelihood v.s 
 # REML = FALSE: Maximum likelihood (ML) 
 
 # Bei REML sind die estimates genauer, aber REML sollte nicht für likelihood 
@@ -268,7 +268,7 @@ SR ~ year * treatment * plot_type + (1 | site_code/treatment/plot_type)
 year:treatment:plot_type   2 382.20 0.92894   0.6285
 ```
 
-Laut `drop2` müssen wir also zunächst die Dreifachinteraktion streichen, die auch in der ANOVA-Tabelle den höchsten *p*-Wert hatte (also am wenigsten signfikant war):
+Laut `drop1` müssen wir also zunächst die Dreifachinteraktion streichen, die auch in der ANOVA-Tabelle den höchsten *p*-Wert hatte (also am wenigsten signfikant war):
 
 ```{.r}
 lmm_2 <- update(lmm_1,~. -year:treatment:plot_type)

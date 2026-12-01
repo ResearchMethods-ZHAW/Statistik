@@ -825,7 +825,7 @@ library(ggplot2)
 
 ggplot(blume, aes(cultivar, size)) + 
 geom_boxplot() +
-stat_summary(fun = mean, geom = "point") + 
+stat_summary(fun = mean, geom = "point")
 ```
 
 ![Boxplot mit `ggplot2` (Default-Einstellungen)](images/boxplot_ggplot_default.jpeg){#fig-boxplot-default}

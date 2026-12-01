@@ -156,7 +156,7 @@ $$D_i = -2 \times \log L(\text{Modell}_i \mid \text{Daten})$$
 
 Je nach GLM-Typ wird die Devianz anders berechnet (@tbl-deviance).
 
-::: {#tbl-deviance .list-table header-rows=1 widths="20,45,20,15"}
+::: {#tbl-deviance .list-table header-rows=1 widths="25,35,20,20"}
 
 Devianz für verschiedene Modelltypen und die zugehörigen Fehlerverteilungen und Link-Funktionen (aus Crawley 2015).
 
@@ -375,7 +375,7 @@ $$L = \ln\left(\frac{p}{1-p}\right)$$
 
 Warum arbeitet man mit "odds" und "logits"? Wenn man nur *p* modellieren würde, wären die möglichen Werte auf 0 ... 1 begrenzt. "Odds" dagegen können Werte zwischen 0 und  $\infty$  annehmen. Der Logarithmus schliesslich sorgt für eine symmetrische Verteilung der originalen Wahrscheinlichkeiten unter 50% (jetzt zwischen  $-\infty$  und 0) und der originalen Wahrscheinlichkeiten über 50% (jetzt zwischen 0 und  $+\infty$).
 
-Bei GLMs wir ja immer die abhängige Variable mit der Link-Funktion transformiert. Damit modelliert eine logistische Regression das folgende Modell (in einer multiplen logistischen Regression ggf. auch mit  $x_1$,  $x_2$  usw.):
+Bei GLMs wir ja immer die abhängige Variable mit der Link-Funktion transformiert. Damit modelliert eine logistische Regression das folgende Modell (in einer multiplen logistischen Regression ggf. auch mit  $x_1$, $x_2$ usw.):
 
 $$\ln\left(\frac{\pi(y)}{1-\pi(y)}\right) = \beta_0 + \beta_1 x$$
 
