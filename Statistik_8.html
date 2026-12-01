@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.37">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -76,10 +79,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-12eeb4b20e9f5a2b0bfc604bfaf942bb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c574c73dd0d0ff61020859ffc61752ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -216,7 +219,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul class="collapse">
   <li><a href="#clusteranalysen-allgemein" id="toc-clusteranalysen-allgemein" class="nav-link active" data-scroll-target="#clusteranalysen-allgemein">Clusteranalysen allgemein</a></li>
-  <li><a href="#k-means-clustering-theorie" id="toc-k-means-clustering-theorie" class="nav-link" data-scroll-target="#k-means-clustering-theorie"><em>k</em>-means clustering: Theorie</a></li>
+  <li><a href="#k-means-clustering-theorie" id="toc-k-means-clustering-theorie" class="nav-link" data-scroll-target="#k-means-clustering-theorie"><em>k-means clustering</em>: Theorie</a></li>
   <li><a href="#beispiel-in-r-fischvorkommen-im-fluss-doubs" id="toc-beispiel-in-r-fischvorkommen-im-fluss-doubs" class="nav-link" data-scroll-target="#beispiel-in-r-fischvorkommen-im-fluss-doubs">Beispiel in R: Fischvorkommen im Fluss Doubs</a></li>
   <li><a href="#zusammenfassung" id="toc-zusammenfassung" class="nav-link" data-scroll-target="#zusammenfassung">Zusammenfassung</a></li>
   <li><a href="#weiterführende-literatur" id="toc-weiterführende-literatur" class="nav-link" data-scroll-target="#weiterführende-literatur">Weiterführende Literatur</a></li>
@@ -289,7 +292,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Im Kurs behandeln wir nur die Partitionierung.</p>
 </section>
 <section id="k-means-clustering-theorie" class="level2">
-<h2 class="anchored" data-anchor-id="k-means-clustering-theorie"><em>k</em>-means clustering: Theorie</h2>
+<h2 class="anchored" data-anchor-id="k-means-clustering-theorie"><em>k-means clustering</em>: Theorie</h2>
 <p>Das <em>k-means clustering</em> ist die einfachste Clustermethode überhaupt. Ihre Kernaspekte lassen sich wie folgt beschreiben:</p>
 <ul>
 <li>Partitionierung (ohne Hierarchie) in vom Benutzer vorgegebene <em>k</em> Cluster.</li>
@@ -321,7 +324,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <img src="images/kmeans_ordination_4cluster.jpeg" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kmeans-4cluster-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;8.1: k-means-Clustering (k = 4) der Fischdaten im Ordinationsraum (PCA der Artzusammensetzung des Flusses Doubs): vier Cluster farblich hervorgehoben.
+Abbildung&nbsp;8.1: <em>k-means</em>-Clustering (<em>k</em> = 4) der Fischdaten im Ordinationsraum (PCA der Artzusammensetzung des Flusses Doubs): vier Cluster farblich hervorgehoben.
 </figcaption>
 </figure>
 </div>
@@ -342,7 +345,7 @@ Abbildung&nbsp;8.1: k-means-Clustering (k = 4) der Fischdaten im Ordinationsraum
 <img src="images/kmeans_cascadeKM_ssi.jpeg" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kmeans-cascadekm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;8.2: Vergleich von k-means-Partitionierungen (k = 2 bis 10) für die Fischdaten des Flusses Doubs: Clusterzugehörigkeit (links) und SSI-Kriterium mit bestem Modell bei k = 3 (rechts, rot markiert).
+Abbildung&nbsp;8.2: Vergleich von <em>k-means</em>-Partitionierungen (<em>k</em> = 2 bis 10) für die Fischdaten des Flusses Doubs: Clusterzugehörigkeit (links) und SSI-Kriterium mit bestem Modell bei <em>k</em> = 3 (rechts, rot markiert).
 </figcaption>
 </figure>
 </div>
@@ -353,7 +356,7 @@ Abbildung&nbsp;8.2: Vergleich von k-means-Partitionierungen (k = 2 bis 10) für 
 <img src="images/kmeans_ordination_3cluster.jpeg" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kmeans-3cluster-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;8.3: 3-Cluster-Lösung (k = 3) der Fischdaten im Ordinationsraum der Umweltvariablen des Flusses Doubs.
+Abbildung&nbsp;8.3: <em>k-means</em>-Clustering (<em>k</em> = 3) der Fischdaten im Ordinationsraum (PCA der Artzusammensetzung des Flusses Doubs): drei Cluster farblich hervorgehoben.
 </figcaption>
 </figure>
 </div>
@@ -364,7 +367,7 @@ Abbildung&nbsp;8.3: 3-Cluster-Lösung (k = 3) der Fischdaten im Ordinationsraum 
 <img src="images/kmeans_cluster_artenreichtum.jpeg" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kmeans-artenreichtum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;8.4: Artenreichtum der Fischgemeinschaften (Boxplot) in den drei k-means-Clustern mit Post-hoc-Buchstaben aus der ANOVA.
+Abbildung&nbsp;8.4: Artenreichtum der Fischgemeinschaften (Boxplot) in den drei <em>k-means</em>-Clustern mit Post-hoc-Buchstaben aus der ANOVA.
 </figcaption>
 </figure>
 </div>

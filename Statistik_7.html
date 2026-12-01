@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.37">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -76,10 +79,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-12eeb4b20e9f5a2b0bfc604bfaf942bb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c574c73dd0d0ff61020859ffc61752ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -109,7 +112,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -278,7 +281,7 @@ window.Quarto = {
 </header>
 
 
-<p>Statistik 7 führt in multivariat-deskriptive Methoden ein, die dazu dienen Datensätze mit mehreren abhängigen und mehrenen unabhängigen Variablen zu analysieren. Dabei betonen Ordinationen kontinuierliche Gradienten und fokussieren auf zusammengehörende Variablen, während Cluster-Analysen Diskontinuitäten betonen und auf zusammengehörende Beobachtungen fokussieren. Ordinationen dienen dazu, die Strukturen in multivariaten Datensätzen via Dimensionsreduktion zu visualisieren. Das Prinzip und die praktische Implementierung wird detailliert am Beispiel der Hauptkomponentenanalyse (PCA) erklärt. Neben der Beschreibung der Datenstruktur in komplexen Datensätzen kann eine PCA auch dazu dienen, aus diesen unabhängie Variablen zu generieren, die anschliessend in einer multiplen Regression als Prädiktoren genutzt werden können.</p>
+<p>Statistik 7 führt in multivariat-deskriptive Methoden ein, die dazu dienen Datensätze mit mehreren abhängigen und mehrenen unabhängigen Variablen zu analysieren. Dabei betonen Ordinationen kontinuierliche Gradienten und fokussieren auf zusammengehörende Variablen, während Cluster-Analysen Diskontinuitäten betonen und auf zusammengehörende Beobachtungen fokussieren. Ordinationen dienen dazu, die Strukturen in multivariaten Datensätzen via Dimensionsreduktion zu visualisieren. Das Prinzip und die praktische Implementierung wird detailliert am Beispiel der Hauptkomponentenanalyse (PCA) erklärt. Neben der Beschreibung komplexer Datensätze kann eine PCA auch dazu dienen, mehrere ursprüngliche Variablen zu wenigen unkorrelierten Hauptkomponenten zusammenzufassen. Diese können anschliessend als Prädiktoren in einer multiplen Regression verwendet werden.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -302,41 +305,53 @@ window.Quarto = {
 <section id="was-ist-mit-multivariat-gemeint" class="level3">
 <h3 class="anchored" data-anchor-id="was-ist-mit-multivariat-gemeint">Was ist mit “multivariat” gemeint?</h3>
 <p>Was ist mit <strong>“multivariat”</strong> gemeint? Zunächst einmal sagt das nur, dass pro Beobachtung (<em>observation</em>) <strong>mehr als zwei</strong> Variablen erhoben werden, deren Beziehungen zueinander analysiert werden. Im Wortsinne waren also auch schon die zweifaktorielle ANOVA und die multiple Regression “multivariate” Methoden.</p>
-<p>Die folgende Tabelle fasst die schon besprochenen und noch kommenden statistischen Verfahren bezüglich der Anzahl von Prädiktor- und Antwortvariablen zusammen:</p>
-<table class="caption-top table">
+<p><a href="#tbl-praed_mult" class="quarto-xref">Tabelle&nbsp;<span>7.1</span></a> fasst die schon besprochenen und noch kommenden statistischen Verfahren bezüglich der Anzahl von Prädiktor- und Antwortvariablen zusammen:</p>
+<div id="tbl-praed_mult" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-praed_mult-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabelle&nbsp;7.1: Zusammenhang zwischen Prädiktoren, Antwortvariablen und statistischen Verfahren.
+</figcaption>
+<div aria-describedby="tbl-praed_mult-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table id="tbl-praed_mult" class="caption-top table">
 <colgroup>
-<col style="width: 24%">
-<col style="width: 24%">
+<col style="width: 25%">
+<col style="width: 25%">
 <col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: center;">Prädiktor(en)</th>
-<th style="text-align: center;">Antwortvariable(n)</th>
-<th>Verfahren</th>
+<th><strong>Prädiktor(en)</strong></th>
+<th><strong>Antwortvariable(n)</strong></th>
+<th><strong>Verfahren</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td colspan="2" style="text-align: center;">2 ohne Zuordnung</td>
-<td>Korrelation, Assoziationstest</td>
+<td colspan="2"> 2 ohne Zuordnung</td>
+<td>Korrelation, Assoziationstest<br>
+</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-<td>einfache lineare Regression, einfaktorielle ANOVA</td>
+<td>1</td>
+<td>1</td>
+<td>einfache lineare Regression, einfaktorielle ANOVA<br>
+</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">≥ 2</td>
-<td style="text-align: center;">1</td>
-<td>multiple Regression, mehrfaktorielle ANOVA, ANCOVA</td>
+<td><span class="math inline">\(\geq\)</span> 2</td>
+<td>1</td>
+<td>multiple Regression, mehrfaktorielle ANOVA, ANCOVA<br>
+</td>
 </tr>
 <tr class="even">
-<td colspan="2" style="text-align: center;">viele (mit oder ohne Zuordnung)</td>
+<td colspan="2"> viele (mit oder ohne Zuordnung)</td>
 <td>Ordinationen, <em>Cluster analyses</em></td>
 </tr>
 </tbody>
 </table>
+</div>
+</figure>
+</div>
 <p>In der Literatur wird der Begriff <strong>“multivariat”</strong> jedoch oft nur für die letzte Gruppe von Verfahren, also <strong>Ordinationen und Cluster-Analysen</strong>, gebraucht. Diese bilden den Gegenstand von Statistik 7– 8.</p>
 </section>
 <section id="inferenzstatistik-vs.-deskriptive-statistik" class="level3">
@@ -349,7 +364,7 @@ window.Quarto = {
 <p>Multivariate Datensätze sind in unserer “datenreichen” Welt allgegenwärtig z. B.:</p>
 <ul>
 <li><strong>Bodenproben</strong>, an denen viele unterschiedliche physikalische und chemische Variablen, ggf. auch noch in verschiedenen Horizonten gemessen wurden.</li>
-<li><strong>Klimadaten</strong> von Messstationen: zahlreiche Variablen wie Mittel/Minima/ Maxima von Temperatur/Niederschlag/Sonnenschein/Bewölkung/Windstärke usw. und das für jeden Monat.</li>
+<li><strong>Klimadaten</strong> von Messstationen: zahlreiche Variablen wie Mittel/Minima/Maxima von Temperatur/Niederschlag/Sonnenschein/Bewölkung/Windstärke usw. und das für jeden Monat.</li>
 <li>Zusammensetzungen von lokalen <strong>Pflanzengesellschaften oder Tiergemeinschaften</strong>: hier sind die Deckungen bzw. Individuenzahlen der einzelnen Arten die Variablen</li>
 <li>Ergebnisse von <strong>Befragungen von Konsumenten</strong>: viele Variablen zu Präferenzen, Einstellungen usw.</li>
 </ul>
@@ -407,7 +422,7 @@ window.Quarto = {
 <ul>
 <li><strong>Zentrieren</strong> der Punktwolke, so dass der Schwerpunkt im Ursprung des Koordinatensystems liegt.</li>
 <li><strong>Rotieren</strong> der Punktwolke, bis die erste Achse die maximal mögliche Varianz abbildet.</li>
-<li>Nach Fixierung der ersten Achse Fortsetzen des Rotierens, bis die zweite Achse wiederum das maximal Mögliche der verbleibenden Varianz abbildet, usw. bis zur <em>n</em>-ten Achse.</li>
+<li>Nach Fixierung der ersten Achse folgt das Fortsetzen des Rotierens, bis die zweite Achse wiederum das maximal Mögliche der verbleibenden Varianz abbildet, usw. bis zur <em>n</em>-ten Achse.</li>
 <li><strong>Visualisierung</strong> der Ergebnisse bei Beschränkung auf die relevanten ersten Achsen.</li>
 </ul>
 <p>Um diese Idee zu visualisieren, nehmen wir ein System von nur zwei Variablen, da wir diese noch auf einer Ebene (d.&nbsp; h. im gedruckten Skript) visualisieren können. Stellen wir uns sechs Beobachtungspunkte entlang eines Umweltgradienten (z.  B. Meereshöhe) vor. An jedem dieser Beobachtungspunkte wird die Häufigkeit von zwei Arten (Art 1: gefüllte Kreise, Art 2: offene Kreise) ermittelt, etwa folgendermassen:</p>
@@ -569,7 +584,7 @@ Abbildung&nbsp;7.6: Biplot der PCA (Base R) für die Umweltvariablen des Flusses
 <img src="images/pca_biplot_doubs_factoextra.jpeg" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pca-biplot-factoextra-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;7.7: Biplot der PCA (Package <code>factoextra</code>) für die Umweltvariablen des Flusses Doubs: Dim1 erklärt 54.1 %, Dim2 19.8 % der Gesamtvarianz.
+Abbildung&nbsp;7.7: Biplot der PCA (Package <code>factoextra</code>) für die Umweltvariablen des Flusses Doubs: Dim1 erklärt 54.1 %, Dim2 19.8 % der Gesamtvarianz. <em>ele</em> = elevation, <em>slo</em> = slope, <em>amm</em> = ammonium concentration, <em>bod</em> = biological oxygen demand, <em>pho</em> = phosphate concentration, <em>nit</em> = nitrate concentration, <em>oxy</em> = dissolved oxygen, <em>dis</em> = discharge, <em>har</em> = water hardness (calcium concentration); <em>pH</em> = water pH.
 </figcaption>
 </figure>
 </div>
@@ -597,7 +612,7 @@ Abbildung&nbsp;7.8: PCA von ~20 bioklimatischen Variablen für alle Rasterzellen
 <img src="images/pca_anwendung_pflanzentraits.jpeg" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pca-pflanzentraits-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;7.9: PCA von sechs funktionellen Pflanzenmerkmalen weltweit: globales Spektrum der Pflanzenform und -funktion (aus Díaz et al.&nbsp;2016).
+Abbildung&nbsp;7.9: PCA von sechs funktionellen Pflanzenmerkmalen weltweit: globales Spektrum der Pflanzenform und -funktion (aus Díaz et al.&nbsp;2016). <em>LA</em> = leaf area, <em>N<sub>mass</sub></em> = Leaf nitrogen per mass, <em>LMA</em> = Leaf mass per area, <em>H</em> = Plant height, <em>SM</em> = Diaspore mass, <em>SSD</em> = Stem specific density.
 </figcaption>
 </figure>
 </div>
